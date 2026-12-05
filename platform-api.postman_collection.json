@@ -1,0 +1,204 @@
+{
+  "info": {
+    "name": "Adavori Platform API",
+    "description": "Accounts, payees, transfers and the partner console.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{api_key}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/status",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "status"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "Create sandbox key",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/sandbox/keys",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "sandbox",
+            "keys"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "List accounts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/accounts",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "accounts"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get account",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/accounts/{{account_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "accounts",
+            "{{account_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Account transactions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/accounts/{{account_id}}/transactions",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "accounts",
+            "{{account_id}}",
+            "transactions"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create payee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/payees",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "payees"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Supplier\",\n  \"iban\": \"GB50HRWK69221000009999\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create transfer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/transfers",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "transfers"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"from_account\": \"{{account_id}}\",\n  \"to\": \"{{payee_id}}\",\n  \"amount_minor\": 2500\n}"
+        }
+      }
+    },
+    {
+      "name": "List transfers",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/transfers",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "transfers"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Console sign-in",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/console/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "console",
+            "login"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{console_user}}\",\n  \"password\": \"{{console_password}}\"\n}"
+        }
+      }
+    }
+  ]
+}
